@@ -1,0 +1,14 @@
+name: zz-repro-number-callee
+on:
+  workflow_call:
+    inputs:
+      rollout_percentage:
+        required: false
+        default: 100
+        type: number
+jobs:
+  echo-job:
+    name: Echo number
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "got ${{ inputs.rollout_percentage }}"

@@ -1,0 +1,15 @@
+name: zz-repro-number-caller
+on:
+  workflow_dispatch:
+    inputs:
+      ota_rollout_percentage:
+        type: number
+        description: repro
+        required: false
+        default: 100
+jobs:
+  call:
+    name: Call callee
+    uses: ./.github/workflows/zz-repro-number-callee.yml
+    with:
+      rollout_percentage: ${{ inputs.ota_rollout_percentage }}
