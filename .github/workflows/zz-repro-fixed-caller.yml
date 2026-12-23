@@ -1,0 +1,15 @@
+name: zz-repro-fixed-caller
+on:
+  workflow_dispatch:
+    inputs:
+      ota_rollout_percentage:
+        type: number
+        description: repro
+        required: false
+        default: 100
+jobs:
+  call:
+    name: Call fixed callee
+    uses: ./.github/workflows/zz-repro-fixed-callee.yml
+    with:
+      rollout_percentage: ${{ format('{0}', inputs.ota_rollout_percentage) }}
